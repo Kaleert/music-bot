@@ -1,0 +1,25 @@
+spring:
+  main:
+    banner-mode: off
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:musicbot}?serverTimezone=UTC&characterEncoding=UTF-8
+    username: ${DB_USER:root}
+    password: ${DB_PASS:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+
+nyagram:
+  # Токен будет переопределен из внешнего конфига
+  bot-token: ${BOT_TOKEN} 
+  bot-username: ${BOT_USERNAME}
+  mode: POLLING
+  worker-thread-count: 10
+  allowed-updates:
+    - "message"
+    - "callback_query"
+    - "inline_query"
